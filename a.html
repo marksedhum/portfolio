@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFA Business | حلول برمجية وأنظمة إدارة الأعمال الذكية</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #131c31;
+      --card-hover: #18233d;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #06b6d4;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Logo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .nav-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-text strong {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .logo-text strong span {
+      color: var(--accent);
+    }
+
+    .logo-text small {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.93rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 20px 54px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.18), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats-bar {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .stat-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 54px 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0 auto;
+      max-width: 640px;
+      color: var(--muted);
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Systems Grid */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .sys-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.25s;
+    }
+
+    .sys-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(6, 182, 212, 0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .sys-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #090d16;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sys-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.3s ease;
+    }
+
+    .sys-card:hover .sys-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .sys-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sys-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.2);
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+    }
+
+    .tag.high {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .tag.scale {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .sys-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .sys-target {
+      font-size: 0.84rem;
+      color: #67e8f9;
+      margin-bottom: 10px;
+    }
+
+    .sys-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+    }
+
+    .sys-features li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .sys-features li::before {
+      content: "✓";
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      background: rgba(7, 11, 20, 0.55);
+      padding: 8px 12px;
+      border-radius: 9px;
+    }
+
+    .price-badge span {
+      color: var(--muted);
+    }
+
+    .price-badge strong {
+      color: #34d399;
+      font-size: 0.95rem;
+    }
+
+    /* Testimonials / Feedback */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-card p {
+      margin: 0 0 16px;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .reviewer strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .reviewer small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Add Review Box */
+    .add-review-box {
+      max-width: 680px;
+      margin: 30px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-top: 5px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+    }
+
+    .cta-box p {
+      margin: 0 auto 22px;
+      max-width: 620px;
+      color: #cbd5e1;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: #050811;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      background: var(--wa);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .wa-float:hover {
+      background: var(--wa-hover);
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-wrap">
+        <div class="logo-icon">AB</div>
+        <div class="logo-text">
+          <strong>ALFA <span>Business</span></strong>
+          <small>أنظمة برمجية وحلول أتمتة الأعمال</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#systems">الأنظمة والحلول (12)</a>
+        <a href="#reviews">آراء وتقييمات العملاء</a>
+        <a href="#contact">اطلب نظامك الخاص</a>
+        <a class="btn btn-wa" href="https://wa.me/201206678517?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ALFA%20Business%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%88%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5" target="_blank" rel="noopener">
+          💬 تواصل عبر واتساب
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">🚀 12 نظاماً برمجياً جاهزاً للتخصيص والتشغيل الفوري</div>
+    <h1>حوّل نشاطك التجاري إلى منظومة رقمية متكاملة مع <span>ALFA Business</span></h1>
+    <p>نطوّر لك أنظمة إدارة، حجز، مبيعات، وأتمتة واتساب مصممة خصيصاً لزيادة مبيعاتك وتوفير وقت فريقك، مع دعم فني وتخصيص كامل لهوية مشروعك.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-wa" href="https://wa.me/201206678517?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ALFA%20Business%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5" target="_blank" rel="noopener">
+        📲 تواصل معي واطلب نظامك الخاص
+      </a>
+      <a class="btn btn-outline" href="#systems">استعرض الأنظمة الـ 12 ↓</a>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item"><strong>+12</strong><span>نظام أعمال متكامل</span></div>
+      <div class="stat-item"><strong>4.9 / 5</strong><span>متوسط تقييم العملاء</span></div>
+      <div class="stat-item"><strong>100%</strong><span>تخصيص حسب هوية نشاطك</span></div>
+      <div class="stat-item"><strong>24/7</strong><span>أتمتة ومتابعة مستمرة</span></div>
+    </div>
+  </section>
+
+  <!-- Systems Portfolio Section -->
+  <section id="systems" class="section">
+    <div class="section-head">
+      <h2>معرض الأنظمة والحلول البرمجية</h2>
+      <p>اختر النظام المناسب لمجال عملك، واطلبه مباشرة عبر واتساب لتخصيصه وتشغيله لنشاطك.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterSystems('all', this)">الكل (12)</button>
+      <button class="filter-btn" onclick="filterSystems('sales', this)">المبيعات وخدمة العملاء</button>
+      <button class="filter-btn" onclick="filterSystems('booking', this)">الحجوزات والخدمات</button>
+      <button class="filter-btn" onclick="filterSystems('ops', this)">الإدارة والمخزون والتعليم</button>
+    </div>
+
+    <div class="systems-grid" id="systems-grid"></div>
+  </section>
+
+  <!-- Customer Feedback & Ratings Section -->
+  <section id="reviews" class="section" style="border-top: 1px solid var(--border);">
+    <div class="section-head">
+      <h2>آراء وتقييمات عملائنا ⭐</h2>
+      <p>تجارب حقيقية لأصحاب مشاريع وشركات اعتمدوا على أنظمة ALFA Business في تنظيم أعمالهم وزيادة أرباحهم.</p>
+    </div>
+
+    <div class="reviews-grid" id="reviews-grid"></div>
+
+    <div class="add-review-box">
+      <h3 style="margin-top:0;">✍️ أضف تقييمك وتجربتك مع ALFA Business</h3>
+      <div class="form-row">
+        <div>
+          <label>الاسم</label>
+          <input type="text" id="rev-name" placeholder="مثال: م. طارق العتيبي" />
+        </div>
+        <div>
+          <label>النشاط / النظام المستخدم</label>
+          <input type="text" id="rev-role" placeholder="مثال: مدير عيادات - نظام الحجز الإلكتروني" />
+        </div>
+      </div>
+      <label>التقييم</label>
+      <select id="rev-stars">
+        <option value="5">★★★★★ (5/5 ممتاز)</option>
+        <option value="4">★★★★☆ (4/5 جيد جداً)</option>
+      </select>
+      <label>تعليقك</label>
+      <textarea id="rev-text" rows="3" placeholder="اكتب رأيك في جودة النظام وسرعة التنفيذ..."></textarea>
+      <button class="btn btn-primary" onclick="addReview()">نشر التقييم</button>
+    </div>
+  </section>
+
+  <!-- Direct CTA Section -->
+  <section id="contact" class="section">
+    <div class="cta-box">
+      <h2>جاهز لإطلاق نظامك الخاص؟</h2>
+      <p>تواصل مباشرة مع فريق <strong>ALFA Business</strong> عبر واتساب على الرقم <strong dir="ltr">+201206678517</strong> وسنساعدك في اختيار وتجهيز النظام الأنسب لنشاطك بأسرع وقت.</p>
+      <a class="btn btn-wa" style="font-size:1.05rem; padding:14px 28px;" href="https://wa.me/201206678517?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ALFA%20Business%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%88%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5" target="_blank" rel="noopener">
+        💬 تواصل معي واطلب نظامك الخاص (+201206678517)
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <strong>ALFA Business</strong> © 2026 — جميع الحقوق محفوظة | للحجز والاستفسار عبر واتساب: <span dir="ltr">+201206678517</span>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/201206678517?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20ALFA%20Business%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5" target="_blank" rel="noopener">
+    💬 اطلب نظامك الآن
+  </a>
+
+  <script>
+    const WA_PHONE = "201206678517";
+
+    const systemsData = [
+      {
+        num: 1,
+        title: "نظام الحجز الإلكتروني (Booking System)",
+        category: "booking",
+        badge: "أولوية عالية",
+        badgeClass: "high",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFlM2E4YSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzM4YmRmOCIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB4PSIxMiIgeT0iMTYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2MiIgcng9IjEwIi8+PGxpbmUgeDE9IjEyIiB5MT0iMzUiIHgyPSI3NiIgeTI9IjM1Ii8+PGxpbmUgeDE9IjI5IiB5MT0iMTAiIHgyPSIyOSIgeTI9IjIyIi8+PGxpbmUgeDE9IjU5IiB5MT0iMTAiIHgyPSI1OSIgeTI9IjIyIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI1NiIgcj0iMTAiLz48cG9seWxpbmUgcG9pbnRzPSI0NCw1MSA0NCw1NiA0OCw1OSIvPgogIDwvZz4KICA8dGV4dCB4PSIzMDAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+U01BUlQgQk9PS0lORyBTWVNURU08L3RleHQ+Cjwvc3ZnPg==",
+        target: "للعيادات، مراكز التجميل، الجيم، المدربين، مراكز الصيانة",
+        features: [
+          "صفحة حجز خاصة لكل نشاط",
+          "اختيار الموظف والموعد",
+          "تأكيد الحجز تلقائيًا",
+          "تذكير WhatsApp",
+          "دفع عربون إلكتروني"
+        ],
+        pricing: "99–299 ريال شهريًا"
+      },
+      {
+        num: 2,
+        title: "نظام المطاعم QR Ordering",
+        category: "booking",
+        badge: "مناسب للتوسع",
+        badgeClass: "scale",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2NGUzYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM0ZDM5OSIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM0ZDM5OSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzM0ZDM5OSIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cmVjdCB4PSIxNiIgeT0iMTQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI2MCIgcng9IjgiLz48bGluZSB4MT0iMjgiIHkxPSIzMCIgeDI9IjYwIiB5Mj0iMzAiLz48bGluZSB4MT0iMjgiIHkxPSI0NCIgeDI9IjYwIiB5Mj0iNDQiLz48bGluZSB4MT0iMjgiIHkxPSI1OCIgeDI9IjQ2IiB5Mj0iNTgiLz48Y2lyY2xlIGN4PSI2MiIgY3k9IjYyIiByPSIxNCIgZmlsbD0iIzA2NGUzYiIvPjxwYXRoIGQ9Ik01NyA2MmgxME02MiA1N3YxMCIvPgogIDwvZz4KICA8dGV4dCB4PSIzMDAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+UkVTVEFVUkFOVCBRUiBPUkRFUklORzwvdGV4dD4KPC9zdmc+",
+        target: "للمطاعم، الكافيهات، واللاونجات",
+        features: [
+          "QR Code لكل ترابيزة",
+          "منيو إلكتروني",
+          "الطلب من الموبايل",
+          "لوحة تحكم للمطعم",
+          "متابعة الطلبات والمطبخ",
+          "تقارير المبيعات"
+        ],
+        pricing: "99–249 ريال شهريًا"
+      },
+      {
+        num: 3,
+        title: "نظام CRM وإدارة العملاء",
+        category: "sales",
+        badge: "إدارة المبيعات",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzMxMmU4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzgxOGNmOCIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzgxOGNmOCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzgxOGNmOCIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiM4MThjZjgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjMwIiByPSIxMiIvPjxwYXRoIGQ9Ik0xNCA2NmMwLTExIDktMTggMjAtMThzMjAgNyAyMCAxOCIvPjxjaXJjbGUgY3g9IjYyIiBjeT0iMzQiIHI9IjkiLz48cGF0aCBkPSJNNTYgNjRjMi04IDgtMTMgMTYtMTMiLz4KICA8L2c+CiAgPHRleHQgeD0iMzAwIiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiPkNSTSAmIFNBTEVTIFBJUEVMSU5FPC90ZXh0Pgo8L3N2Zz4=",
+        target: "للشركات وفرق المبيعات والتسويق",
+        features: [
+          "تسجيل العملاء المحتملين",
+          "متابعة المبيعات",
+          "توزيع العملاء على الموظفين",
+          "تسجيل المحادثات",
+          "تنبيهات متابعة العملاء",
+          "تقارير أداء الموظفين"
+        ],
+        pricing: "149–399 ريال شهريًا"
+      },
+      {
+        num: 4,
+        title: "نظام WhatsApp Automation",
+        category: "sales",
+        badge: "ذكاء اصطناعي",
+        badgeClass: "high",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDkxNjFhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2NWY0NiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJkZDRiZiIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJkZDRiZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzJkZDRiZiIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMyZGQ0YmYiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTYgMjRoNTZ2MzhIMzRsLTEyIDEwVjYyaC02eiIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iNDMiIHI9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjQzIiByPSIzIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNTQiIGN5PSI0MyIgcj0iMyIgZmlsbD0iI2ZmZiIvPgogIDwvZz4KICA8dGV4dCB4PSIzMDAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+V0hBVFNBUFAgQUkgQVVUT01BVElPTjwvdGV4dD4KPC9zdmc+",
+        target: "للمتاجر الإلكترونية وخدمة العملاء",
+        features: [
+          "رد تلقائي على العملاء",
+          "بوت ذكاء اصطناعي",
+          "كتالوج المنتجات",
+          "استقبال الطلبات",
+          "متابعة العملاء غير المشترين",
+          "لوحة تحكم للمحادثات"
+        ],
+        pricing: "199–499 ريال شهريًا (حسب الاستخدام)"
+      },
+      {
+        num: 5,
+        title: "نظام إدارة الأكاديميات التعليمية LMS",
+        category: "ops",
+        badge: "تعليم وتدريب",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzYwYTVmYSIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzYwYTVmYSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzYwYTVmYSIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cG9seWdvbiBwb2ludHM9IjQ0LDE4IDE0LDMyIDQ0LDQ2IDc0LDMyIi8+PHBvbHlsaW5lIHBvaW50cz0iMjQsMzggMjQsNTggNDQsNjggNjQsNTggNjQsMzgiLz4KICA8L2c+CiAgPHRleHQgeD0iMzAwIiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiPkFDQURFTVkgTE1TIFBMQVRGT1JNPC90ZXh0Pgo8L3N2Zz4=",
+        target: "للأكاديميات، السناتر التعليمية، والمدربين",
+        features: [
+          "تسجيل الطلاب وحجز الحصص",
+          "إدارة المدرسين وجدول الحصص",
+          "متابعة الحضور والغياب",
+          "الاشتراكات والمدفوعات",
+          "تقارير أولياء الأمور"
+        ],
+        pricing: "149–399 ريال شهريًا"
+      },
+      {
+        num: 6,
+        title: "نظام إدارة المخزون",
+        category: "ops",
+        badge: "مخازن وفروع",
+        badgeClass: "scale",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTExODI3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBmNzY2ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzIyZDNlZSIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyZDNlZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzIyZDNlZSIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMyMmQzZWUiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNDQgMTRMNzIgMjl2MzBMNDQgNzQgMTYgNTlWMjl6Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTYsMjkgNDQsNDQgNzIsMjkiLz48bGluZSB4MT0iNDQiIHkxPSI0NCIgeDI9IjQ0IiB5Mj0iNzQiLz4KICA8L2c+CiAgPHRleHQgeD0iMzAwIiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiPklOVkVOVE9SWSAmIEJSQU5DSEVTPC90ZXh0Pgo8L3N2Zz4=",
+        target: "للمتاجر، المستودعات، والشركات متعددة الفروع",
+        features: [
+          "إضافة المنتجات ومتابعة الكميات",
+          "تنبيه عند نقص المخزون",
+          "تسجيل المشتريات والمبيعات",
+          "تقارير الأرباح",
+          "إدارة الفروع"
+        ],
+        pricing: "99–299 ريال شهريًا"
+      },
+      {
+        num: 7,
+        title: "نظام تأجير السيارات",
+        category: "booking",
+        badge: "حجوزات وعقود",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFlMjkzYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iI2Y1OWUwYiIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTYgNTRsNi0xOGg0NGw2IDE4djE0aC04di02SDI0djZoLTh6Ii8+PGNpcmNsZSBjeD0iMjYiIGN5PSI1NCIgcj0iNCIvPjxjaXJjbGUgY3g9IjYyIiBjeT0iNTQiIHI9IjQiLz4KICA8L2c+CiAgPHRleHQgeD0iMzAwIiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiPkNBUiBSRU5UQUwgRkxFRVQ8L3RleHQ+Cjwvc3ZnPg==",
+        target: "لمكاتب وشركات تأجير السيارات",
+        features: [
+          "عرض السيارات المتاحة",
+          "حجز السيارة أونلاين",
+          "تحديد مدة الإيجار",
+          "العقود والفواتير",
+          "متابعة مواعيد التسليم وإدارة العملاء"
+        ],
+        pricing: "199–499 ريال شهريًا"
+      },
+      {
+        num: 8,
+        title: "نظام إدارة العقارات",
+        category: "ops",
+        badge: "أملاك وعقود",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFlM2E4YSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzA2YjZkNCIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA2YjZkNCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzA2YjZkNCIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMwNmI2ZDQiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTggNDRsMjYtMjIgMjYgMjIiLz48cGF0aCBkPSJNMjYgMzh2MzBoMzZWMzgiLz48cmVjdCB4PSIzOCIgeT0iNDgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMCIvPgogIDwvZz4KICA8dGV4dCB4PSIzMDAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+UkVBTCBFU1RBVEUgJiBMRUFTRVM8L3RleHQ+Cjwvc3ZnPg==",
+        target: "للمكاتب العقارية وشركات إدارة الأملاك",
+        features: [
+          "عرض الوحدات العقارية",
+          "إدارة الإيجارات ومتابعة العقود",
+          "تحصيل الإيجارات",
+          "إدارة العملاء والوسطاء",
+          "تنبيهات انتهاء العقود"
+        ],
+        pricing: "149–399 ريال شهريًا"
+      },
+      {
+        num: 9,
+        title: "نظام الولاء والنقاط",
+        category: "sales",
+        badge: "مضاعفة التكرار",
+        badgeClass: "scale",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWUxYjRiIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzgzMTg0MyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NzJiNiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iI2Y0NzJiNiIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmNDcyYjYiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cG9seWdvbiBwb2ludHM9IjQ0LDE2IDUyLDMzIDcxLDM2IDU3LDQ5IDYxLDY4IDQ0LDU4IDI3LDY4IDMxLDQ5IDE3LDM2IDM2LDMzIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjMwMCIgeT0iMjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTJlOGYwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMS4yIj5MT1lBTFRZICYgUE9JTlRTIENBUkQ8L3RleHQ+Cjwvc3ZnPg==",
+        target: "للمتاجر، الكافيهات، والعيادات",
+        features: [
+          "كارت ولاء رقمي",
+          "نقاط مقابل كل عملية شراء",
+          "كوبونات وخصومات",
+          "QR Code للعملاء",
+          "تقارير العملاء الأكثر شراءً"
+        ],
+        pricing: "79–199 ريال شهريًا"
+      },
+      {
+        num: 10,
+        title: "نظام الفواتير وعروض الأسعار",
+        category: "ops",
+        badge: "مالية ومحاسبة",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA0Nzg1NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM0ZDM5OSIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM0ZDM5OSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzM0ZDM5OSIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjIgMTRoNDR2NjBsLTExLTYtMTEgNi0xMS02LTExIDZ6Ii8+PGxpbmUgeDE9IjMyIiB5MT0iMzIiIHgyPSI1NiIgeTI9IjMyIi8+PGxpbmUgeDE9IjMyIiB5MT0iNDYiIHgyPSI1MCIgeTI9IjQ2Ii8+CiAgPC9nPgogIDx0ZXh0IHg9IjMwMCIgeT0iMjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTJlOGYwIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMS4yIj5JTlZPSUNFUyAmIFFVT1RFUzwvdGV4dD4KPC9zdmc+",
+        target: "للشركات، الوكالات، والمستقلين",
+        features: [
+          "إنشاء فواتير PDF",
+          "عروض أسعار احترافية",
+          "متابعة المدفوعات",
+          "إرسال الفواتير عبر WhatsApp",
+          "تقارير الإيرادات والمصروفات"
+        ],
+        pricing: "49–149 ريال شهريًا"
+      },
+      {
+        num: 11,
+        title: "نظام شركات الخدمات المنزلية",
+        category: "booking",
+        badge: "تشغيل ميداني",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAzNjlhMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzM4YmRmOCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iIzM4YmRmOCIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNDQgMTZsMjIgMTh2MzRIMjJWMzR6Ii8+PHBhdGggZD0iTTM2IDUybDYgNiAxMi0xNCIvPgogIDwvZz4KICA8dGV4dCB4PSIzMDAiIHk9IjI2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiI+SE9NRSBTRVJWSUNFUyBESVNQQVRDSDwvdGV4dD4KPC9zdmc+",
+        target: "لشركات التنظيف والصيانة ومكافحة الحشرات",
+        features: [
+          "طلب الخدمة وتحديد الموقع",
+          "اختيار الموعد",
+          "توزيع الفنيين",
+          "متابعة حالة الطلب",
+          "تقييم الخدمة"
+        ],
+        pricing: "149–399 ريال شهريًا"
+      },
+      {
+        num: 12,
+        title: "نظام تقييمات العملاء Reviews",
+        category: "sales",
+        badge: "سمعة العلامة",
+        badgeClass: "",
+        image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzIwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTcxNzE3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzc4MzUwZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9IjgwJSIgY3k9IjIwJSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZiYmYyNCIgc3RvcC1vcGFjaXR5PSIwLjMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZiYmYyNCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMyMCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzIwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CiAgPGcgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGxpbmUgeDE9IjAiIHkxPSI2NCIgeDI9IjYwMCIgeTI9IjY0Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI2MDAiIHkyPSIxMjgiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMTkyIiB4Mj0iNjAwIiB5Mj0iMTkyIi8+PGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI2MDAiIHkyPSIyNTYiLz4KICAgIDxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjI0MCIgeTE9IjAiIHgyPSIyNDAiIHkyPSIzMjAiLz4KICAgIDxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMzIwIi8+PGxpbmUgeDE9IjQ4MCIgeTE9IjAiIHgyPSI0ODAiIHkyPSIzMjAiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ1IiByPSI3OCIgZmlsbD0iI2ZiYmYyNCIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS1vcGFjaXR5PSIwLjQ1IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYsIDEwMSkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTggMjJoNTJ2MzZIMzZsLTEyIDEwVjU4aC02eiIvPjxwYXRoIGQ9Ik0zNCA0MGw3IDcgMTQtMTQiLz4KICA8L2c+CiAgPHRleHQgeD0iMzAwIiB5PSIyNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiPkNVU1RPTUVSIFJFVklFV1MgUVI8L3RleHQ+Cjwvc3ZnPg==",
+        target: "للمطاعم، الفنادق، العيادات، والمتاجر",
+        features: [
+          "QR Code للتقييم",
+          "جمع آراء العملاء",
+          "تحليل الشكاوى",
+          "لوحة متابعة التقييمات",
+          "تنبيهات التقييمات الجديدة"
+        ],
+        pricing: "49–149 ريال شهريًا"
+      }
+    ];
+
+    let reviewsData = [
+      {
+        name: "د. سارة المنصور",
+        role: "مديرة عيادات تجميل • نظام الحجز الإلكتروني",
+        stars: 5,
+        text: "النظام نظّم مواعيد العيادة بالكامل! تذكيرات الواتساب التلقائية قللت نسبة غياب المراجعين بشكل ملحوظ، والدفع المسبق للعربون وفّر وقت الاستقبال."
+      },
+      {
+        name: "أ. خالد العتيبي",
+        role: "مؤسس سلسلة مطاعم • نظام QR Ordering",
+        stars: 5,
+        text: "تجربة رائعة مع ALFA Business. المنيو الإلكتروني وسرعة وصول الطلبات للمطبخ رفعت سرعة الخدمة وقللت أخطاء الطلبات في أوقات الذروة."
+      },
+      {
+        name: "م. أحمد الشافعي",
+        role: "مدير مبيعات • نظام CRM وإدارة العملاء",
+        stars: 5,
+        text: "قبل النظام كنا نفقد عملاء محتملين بسبب عدم المتابعة. الآن كل عميل موزع على موظف محدد مع تنبيهات متابعة وتقارير أداء دقيقة."
+      },
+      {
+        name: "أ. نورة الدوسري",
+        role: "صاحبة أكاديمية تدريب • نظام LMS",
+        stars: 5,
+        text: "واجهة سهلة جداً للمدرسين وأولياء الأمور، متابعة الحضور والاشتراكات أصبحت بضغطة زر واحدة. أنصح بالتعامل معهم بشدة."
+      }
+    ];
+
+    function renderSystems(filter = "all") {
+      const filtered = filter === "all" ? systemsData : systemsData.filter(s => s.category === filter);
+      document.getElementById("systems-grid").innerHTML = filtered.map(sys => {
+        const waText = encodeURIComponent(`مرحباً ALFA Business، أرغب في طلب نظام (${sys.title}) وتخصيصه لنشاطي.`);
+        return `
+          <article class="sys-card">
+            <div class="sys-img-wrap">
+              <img src="${sys.image}" alt="${sys.title}" loading="lazy" />
+            </div>
+            <div class="sys-content">
+              <div>
+                <div class="card-top">
+                  <div class="sys-num">${sys.num}</div>
+                  <span class="tag ${sys.badgeClass}">${sys.badge || 'نظام أعمال'}</span>
+                </div>
+                <h3>${sys.title}</h3>
+                <div class="sys-target">${sys.target}</div>
+                <ul class="sys-features">
+                  ${sys.features.map(f => `<li>${f}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-badge">
+                  <span>نموذج الربح:</span>
+                  <strong>${sys.pricing}</strong>
+                </div>
+                <a class="btn btn-wa" href="https://wa.me/${WA_PHONE}?text=${waText}" target="_blank" rel="noopener">
+                  💬 تواصل معي واطلب نظامك الخاص
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterSystems(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderSystems(cat);
+    }
+
+    function renderReviews() {
+      document.getElementById("reviews-grid").innerHTML = reviewsData.map(r => {
+        const starsStr = "★".repeat(r.stars) + "☆".repeat(5 - r.stars);
+        const initial = r.name.trim().charAt(0);
+        return `
+          <div class="review-card">
+            <div>
+              <div class="stars">${starsStr}</div>
+              <p>"${r.text}"</p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar">${initial}</div>
+              <div>
+                <strong>${r.name}</strong>
+                <small>${r.role}</small>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addReview() {
+      const name = document.getElementById("rev-name").value.trim();
+      const role = document.getElementById("rev-role").value.trim() || "عميل ALFA Business";
+      const stars = Number(document.getElementById("rev-stars").value) || 5;
+      const text = document.getElementById("rev-text").value.trim();
+
+      if (!name || !text) {
+        alert("يرجى إدخال الاسم والتعليق.");
+        return;
+      }
+
+      reviewsData.unshift({ name, role, stars, text });
+      document.getElementById("rev-name").value = "";
+      document.getElementById("rev-role").value = "";
+      document.getElementById("rev-text").value = "";
+      renderReviews();
+    }
+
+    renderSystems();
+    renderReviews();
+  </script>
+</body>
+</html>
